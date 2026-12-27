@@ -449,6 +449,11 @@ like most self-hosted tools that handle passwords.
 **Google Photos?**
 Yes, from a Google Takeout export. See [Moving from Google Photos](#moving-from-google-photos).
 
+**I have photos in iCloud and in Google Photos. Can I move both?**
+Yes. Copy one, then click **Switch to Google Photos** (or **Switch to iCloud**) in step 2
+and copy the other. Each keeps its own progress, the iCloud sign-in and the chosen Takeout
+files are kept while you switch, and photos that are in both are only uploaded once.
+
 **Do I have to copy my Google export to the server first?**
 No. Choose the zip files in step 2 and they stay where they are: the page reads each
 photo from them while it copies, so keep it open until it's done. (You can still put

@@ -205,6 +205,14 @@
   }
   $("google-look").onclick = () => act($("google-look"), $("f-google").querySelector("[data-err]"), lookForGoogle);
   bindForm($("f-google"), async (v) => { await api("/api/google/open", { folder: v.folder || "" }); });
+  // Photos in both iCloud and Google Photos: switch between them without signing out.
+  // The iCloud sign-in and the chosen Takeout files are kept, and each keeps its own progress.
+  for (const [id, kind] of [["to-google", "google"], ["to-icloud", "icloud"]]) {
+    $(id).onclick = () => act($(id), null, async () => {
+      store.set("i2i-source", kind);
+      await api("/api/source", { kind });
+    });
+  }
   $("google-change").onclick = () => act($("google-change"), null, async () => {
     await api("/api/google/close", {});
     googleLooked = false; monthsShown = false; pageFiles = null;
@@ -601,17 +609,24 @@
     }
 
     // Welcome back: earlier progress, until the photos are connected again
-    const past = (S.past || [])[0];
+    // Welcome back: earlier progress, until the photos are connected again. Someone with
+    // photos in both iCloud and Google Photos has a run for each: say where each one stands.
+    const pasts = (S.past || []).slice(0, 3);
+    const past = pasts[0];
     show($("welcome"), !!past && !sourceDone);
     if (past) {
-      const when = new Date(past.when).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-      const who = past.account ? ` for ${escapeHtml(past.account)}` : "";
-      $("welcome").innerHTML = `<b>Welcome back.</b> Your progress is saved${who} (last activity ${escapeHtml(when)}): ` +
-        `<b>${num(past.copied)}</b> photos and videos are already safely in Immich` +
-        (past.remaining ? ` and <b>${num(past.remaining)}</b> haven't been copied yet.` : ", and nothing is left to copy.") +
-        (past.freed ? ` ${num(past.freed)} have been freed from iCloud.` : "") +
-        (past.kind === "google" ? " To carry on, choose your Takeout files again in step 2. Nothing will be copied twice."
-          : " Carry on below. Nothing will be copied twice.");
+      const line = (r) => {
+        const when = new Date(r.when).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+        const who = r.account ? escapeHtml(r.account) : (r.kind === "google" ? "your Google Photos export" : "iCloud");
+        return `<b>${who}</b> (last activity ${escapeHtml(when)}): <b>${num(r.copied)}</b> safely in Immich` +
+          (r.remaining ? `, <b>${num(r.remaining)}</b> not copied yet.` : ", nothing left to copy.") +
+          (r.freed ? ` ${num(r.freed)} freed from iCloud.` : "");
+      };
+      const hasGoogle = pasts.some((r) => r.kind === "google");
+      $("welcome").innerHTML = `<b>Welcome back.</b> Your progress is saved. ` +
+        (pasts.length > 1 ? `<br>${pasts.map(line).join("<br>")}<br>` : line(past) + " ") +
+        (pasts.length > 1 ? "Choose which one to carry on with in step 2. " : "Carry on below. ") +
+        (hasGoogle ? "For Google Photos, choose your Takeout files again. " : "") + "Nothing will be copied twice.";
     }
 
     // Header and wording follow where the photos come from
@@ -717,6 +732,9 @@
       if (auto && !checkingPhotos && ago >= CHECK_EVERY && !document.hidden) checkPhotos();
     }
     show($("icloud-ok"), icloudDone);
+    // No switching mid-copy (the server refuses too): finish or pause first.
+    $("to-google").disabled = $("to-icloud").disabled = running;
+    $("to-google").title = $("to-icloud").title = running ? "Pause or finish the copy first" : "";
     $("code-hint").innerHTML = S.icloud.delivery === "sms"
       ? "Apple sent a 6-digit code to your phone by text message. Type it below."
       : "Apple is asking you to confirm it's you. On your iPhone, iPad or Mac, tap <b>Allow</b>, then type the 6-digit code it shows.";
@@ -870,6 +888,9 @@
       if (sum.failed) msg += ` <span class="err">${num(sum.failed)} didn't copy.</span> They're still in ${google ? "Google Photos" : "iCloud"}, and you can try them again.`;
       if (copyFinished && p.phase === "stopped") msg = `Paused. ${msg} Click the button above to carry on.`;
       if (copyFinished && p.phase === "error") msg = `<span class="err">${escapeHtml(p.message)}</span><br>${msg}`;
+      // Photos in both places: once one is done, point to the other. Each keeps its own
+      // progress, and anything already in Immich is checked, not uploaded twice.
+      if (copyComplete) msg += `<br>Also have photos in ${google ? "iCloud" : "Google Photos"}? Click <b>Switch to ${google ? "iCloud" : "Google Photos"}</b> in step 2. Photos already in Immich won't be uploaded twice.`;
       $("copy-result").innerHTML = msg;
     }
     show($("copy-next"), !!copyComplete && !copyRunning);
