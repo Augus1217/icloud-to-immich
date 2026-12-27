@@ -139,9 +139,15 @@ _orig_transfer = server.Engine.transfer_item
 
 
 def _transfer(self, item, work):
+    # Only while this item copies: the byte counts (progress bar, time left) keep the sizes.
+    sizes = [p.size for p in item.parts]
     for p in item.parts:
         p.size = None
-    return _orig_transfer(self, item, work)
+    try:
+        return _orig_transfer(self, item, work)
+    finally:
+        for p, s in zip(item.parts, sizes):
+            p.size = s
 
 
 server.Engine.transfer_item = _transfer

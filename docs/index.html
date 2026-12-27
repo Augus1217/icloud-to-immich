@@ -107,13 +107,12 @@
     </div>
     <p class="note">The Windows and Mac downloads aren't code-signed yet, so the first time you open them your computer
       shows a warning. The <a href="https://github.com/xkenricx/icloud-to-immich#windows">one-time steps</a> are in the guide.</p>
-    <figure>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="images/4-copying-dark.png">
-        <img src="images/4-copying-light.png" width="1472" height="754"
-             alt="The copy step: a progress bar at 7,215 of 18,432 photos, 38.1 GB of 96.4 GB, about 2.2 hours left, with a Pause button">
-      </picture>
-      <figcaption>Copying: each file is uploaded to Immich and checked before the next one.</figcaption>
+    <figure id="video">
+      <video controls preload="metadata" playsinline poster="media/demo-poster.jpg" width="1280" height="800"
+             style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)">
+        <source src="media/demo.mp4" type="video/mp4">
+      </video>
+      <figcaption>A 1 minute 43 second walkthrough on demo data: Google Photos, then iCloud, every file checked in Immich.</figcaption>
     </figure>
   </header>
 

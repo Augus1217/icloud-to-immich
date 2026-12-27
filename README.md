@@ -9,6 +9,8 @@ Move your photos and videos from **iCloud** or **Google Photos** into your own
 Afterwards, only if you want to, the app frees up the space in iCloud and on your iPhone,
 or shows you which months are safe to delete from Google Photos.
 
+[![Watch the 1 minute 43 second walkthrough](docs/media/demo-poster-play.jpg)](https://xkenricx.github.io/icloud-to-immich/#video)
+
 You don't need to be technical. You follow six steps on a web page, and each one tells
 you what to do.
 
