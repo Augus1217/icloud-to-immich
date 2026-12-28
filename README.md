@@ -160,7 +160,9 @@ need it. (On TrueNAS, use the [Apps catalog](#on-truenas) instead.)
 1. **Add the app.** Copy the contents of [`docker-compose.example.yml`](docker-compose.example.yml)
    and paste it into your server's screen for adding an app from "compose" or "YAML":
    - **Portainer:** Stacks → **Add stack** → paste into the web editor → **Deploy the stack**
-   - **Synology:** Container Manager → **Project** → **Create** → paste it in
+   - **Synology:** Container Manager → **Project** → **Create** → paste it in. (The image is
+     also on Docker Hub as [`xkenricx/icloud-to-immich`](https://hub.docker.com/r/xkenricx/icloud-to-immich),
+     so Container Manager's **Registry** search finds it too.)
    - **Anything with a terminal:** save it as `docker-compose.yml` and run `docker compose up -d`
 2. **Find your link.** Open the app's **logs**:
    - Portainer: Containers → **icloud-to-immich** → **Logs**
