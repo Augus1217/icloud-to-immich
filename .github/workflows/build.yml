@@ -103,6 +103,14 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # Docker Hub as well, so Synology's Container Manager (which searches Docker Hub)
+      # finds it. Only when the repository variable DOCKERHUB_USERNAME and the secret
+      # DOCKERHUB_TOKEN are set; without them the image goes to ghcr.io alone.
+      - uses: docker/login-action@v3
+        if: startsWith(github.ref, 'refs/tags/v') && vars.DOCKERHUB_USERNAME != ''
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Publish (amd64 + arm64, e.g. Raspberry Pi)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: docker/build-push-action@v6
@@ -113,6 +121,8 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/icloud-to-immich:${{ github.ref_name }}
             ghcr.io/${{ github.repository_owner }}/icloud-to-immich:latest
+            ${{ vars.DOCKERHUB_USERNAME != '' && format('docker.io/{0}/icloud-to-immich:{1}', vars.DOCKERHUB_USERNAME, github.ref_name) || '' }}
+            ${{ vars.DOCKERHUB_USERNAME != '' && format('docker.io/{0}/icloud-to-immich:latest', vars.DOCKERHUB_USERNAME) || '' }}
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

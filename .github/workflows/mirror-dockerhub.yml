@@ -1,0 +1,42 @@
+# Copy a release that's already on ghcr.io to Docker Hub, unchanged (both architectures,
+# same digest). For releases published before Docker Hub was set up; new releases go to
+# both from build.yml. Needs the repository variable DOCKERHUB_USERNAME and the secret
+# DOCKERHUB_TOKEN (a Docker Hub access token with Read & Write).
+name: Copy a release to Docker Hub
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to copy, for example v0.3.2"
+        required: true
+      latest:
+        description: "Also point :latest at it"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    if: vars.DOCKERHUB_USERNAME != ''
+    steps:
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Copy
+        env:
+          SRC: ghcr.io/${{ github.repository_owner }}/icloud-to-immich:${{ inputs.tag }}
+          DST: docker.io/${{ vars.DOCKERHUB_USERNAME }}/icloud-to-immich
+          TAG: ${{ inputs.tag }}
+          LATEST: ${{ inputs.latest }}
+        run: |
+          case "$TAG" in v[0-9]*) ;; *) echo "Not a release tag: $TAG"; exit 1 ;; esac
+          extra=""
+          [ "$LATEST" = "true" ] && extra="-t $DST:latest"
+          docker buildx imagetools create -t "$DST:$TAG" $extra "$SRC"
+          docker buildx imagetools inspect "$DST:$TAG"
