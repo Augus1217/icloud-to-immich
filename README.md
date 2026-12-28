@@ -87,7 +87,8 @@ It's a fair question to ask of any app. Here's what this one does:
 
 | If… | Use |
 |---|---|
-| Your Immich runs on a home server, NAS or Raspberry Pi (Docker, TrueNAS, Synology, Unraid, Portainer…) and you'd like the app to live there too | **[On your server](#on-your-server)** (recommended) |
+| Your Immich runs on **TrueNAS** (24.10 or newer) | **[On TrueNAS](#on-truenas)**: install it from the Apps catalog (recommended) |
+| Your Immich runs on another home server, NAS or Raspberry Pi (Docker, Synology, Unraid, Portainer…) and you'd like the app to live there too | **[On your server](#on-your-server)** (recommended) |
 | You just want to run it once from your computer | **[Windows](#windows)** or **[Mac](#mac)** |
 
 All versions do exactly the same thing. Your photos go straight from Apple to your own
@@ -131,19 +132,37 @@ find it. After that your browser remembers it.
 
 ---
 
+## On TrueNAS
+
+iCloud to Immich is in the TrueNAS Apps catalog.
+
+1. In TrueNAS, open **Apps → Discover Apps** and search for **iCloud to Immich**. If it
+   doesn't show up, click **⋮** (three dots) → **Refresh Catalog** and search again.
+2. Click **Install**. Fill in an **Access Key**: it works like a password for the app's
+   page, at least 24 characters (letters, digits, `-` and `_`). Optionally add your
+   **Immich URL**, so it's filled in for everyone. Leave the rest as it is and click
+   **Install**.
+3. When the app shows **Running**, click **Web UI**. The app opens ready to use, because
+   the link includes your access key. **Bookmark it.**
+
+Moving a Google Takeout export that's on the NAS? In the app's settings, add it under
+**Additional Storage**: a host path to the folder with the zips, mount path `/takeout`,
+**Read Only**. You can also choose the zips from your own computer instead, with nothing
+to set up.
+
+Updates arrive through TrueNAS like any other catalog app.
+
 ## On your server
 
 This runs the app on the same machine as your Immich, so it's always there when you
-need it.
+need it. (On TrueNAS, use the [Apps catalog](#on-truenas) instead.)
 
 1. **Add the app.** Copy the contents of [`docker-compose.example.yml`](docker-compose.example.yml)
    and paste it into your server's screen for adding an app from "compose" or "YAML":
-   - **TrueNAS SCALE:** Apps → Discover Apps → **⋮** (three dots) → **Install via YAML**
    - **Portainer:** Stacks → **Add stack** → paste into the web editor → **Deploy the stack**
    - **Synology:** Container Manager → **Project** → **Create** → paste it in
    - **Anything with a terminal:** save it as `docker-compose.yml` and run `docker compose up -d`
 2. **Find your link.** Open the app's **logs**:
-   - TrueNAS: Apps → click **icloud-to-immich** → the logs icon
    - Portainer: Containers → **icloud-to-immich** → **Logs**
    - Synology: Container Manager → Container → **icloud-to-immich** → **Log**
    - Terminal: `docker logs icloud-to-immich`
