@@ -85,6 +85,9 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
   .card.truenas { margin-bottom: 28px; border-color: var(--accent); }
   .card.truenas h3 { margin-top: 0; }
+  .card.truenas .video { display: block; max-width: 520px; margin-top: 12px; }
+  .card.truenas .video img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+  .card.truenas .video:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 0 0 10px; }
   summary { font-weight: 600; cursor: pointer; }
   details p { margin: 8px 0 2px; color: var(--muted); }
@@ -237,7 +240,8 @@
       <p>In TrueNAS, open <b>Apps → Discover Apps</b>, search for <b>iCloud to Immich</b> and click <b>Install</b>.
         Set an access key (it works like a password for the page), then open the app with the <b>Web UI</b> button:
         it opens ready to use. Updates arrive like any other catalog app.
-        <a href="https://github.com/xkenricx/icloud-to-immich#on-truenas">Step by step</a>.</p>
+        <a href="https://github.com/xkenricx/icloud-to-immich#on-truenas">Step by step</a>, or watch the one-minute video:</p>
+      <a class="video" href="https://youtu.be/8FpqRYW9-ts"><img src="images/truenas-video.jpg" width="960" height="540" loading="lazy" alt="Video: install iCloud to Immich on TrueNAS, step by step (1 minute)"></a>
     </div>
     <div class="grid">
       <div class="card">

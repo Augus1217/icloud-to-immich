@@ -134,7 +134,10 @@ find it. After that your browser remembers it.
 
 ## On TrueNAS
 
-iCloud to Immich is in the TrueNAS Apps catalog.
+iCloud to Immich is in the TrueNAS Apps catalog. Watch the one-minute video, or follow the
+steps below.
+
+<a href="https://youtu.be/8FpqRYW9-ts"><img src="docs/images/truenas-video.jpg" width="520" alt="Video: install iCloud to Immich on TrueNAS, step by step (1 minute)"></a>
 
 1. In TrueNAS, open **Apps → Discover Apps** and search for **iCloud to Immich**. If it
    doesn't show up, click **⋮** (three dots) → **Refresh Catalog** and search again.
